@@ -18,6 +18,18 @@ qdbus org.keepassxc.KeePassXC.MainWindow /keepassxc org.keepassxc.KeePassXC.Main
 qdbus org.keepassxc.KeePassXC.MainWindow /keepassxc org.keepassxc.KeePassXC.MainWindow.openDatabase /path/to/database.kdbx passwd /path/to/key
 ```
 
+* Check if hardware keys are supported
+
+```
+qdbus org.keepassxc.KeePassXC.MainWindow /keepassxc org.keepassxc.KeePassXC.MainWindow.isHardwareKeySupported
+```
+
+* Refresh hardware key list
+
+```
+qdbus org.keepassxc.KeePassXC.MainWindow /keepassxc org.keepassxc.KeePassXC.MainWindow.refreshHardwareKeys
+```
+
 *  Lock all keepassxc databases
 
 ```
