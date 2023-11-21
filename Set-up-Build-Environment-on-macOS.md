@@ -41,7 +41,7 @@ Install pkg-config and (optionally) the vcpkg stub package via Homebrew:
 ```
 brew install pkg-config vcpkg
 ```
-If you installed the vcpkg stub package, set the ``VCPKG_ROOT` environment variable to your install location. You can then run the `vcpkg` from anywhere, given that Homebrew is in your `PATH`. Otherwise, call the `vcpkg` binary with its full path.
+If you installed the vcpkg stub package, set the `VCPKG_ROOT` environment variable to your install location. You can then run the `vcpkg` from anywhere, given that Homebrew is in your `PATH`. Otherwise, call the `vcpkg` binary with its full path.
 
 Finally, compile and install the actual build dependencies:
 ```
