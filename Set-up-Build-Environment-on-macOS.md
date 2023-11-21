@@ -38,7 +38,7 @@ Set up vcpkg in a location of your choosing:
 git clone https://github.com/Microsoft/vcpkg.git && ./vcpkg/bootstrap-vcpkg.sh
 ```
 
-Install pkg-config and (optionally) the vcpkg stub package via Homebrew:
+Install pkg-config and (optionally) the vcpkg stub package from Homebrew:
 ```
 brew install pkg-config vcpkg
 ```
