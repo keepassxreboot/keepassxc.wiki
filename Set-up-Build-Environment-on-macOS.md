@@ -8,7 +8,7 @@ xcode-select --install
 ```
 in a terminal to install the Xcode CLI tools. Then, install Homebrew:
 ```
-/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 Use Homebrew to install the required build tools:
 ```
