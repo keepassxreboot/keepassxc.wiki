@@ -6,11 +6,11 @@ First, install Xcode from the AppStore and run
 ```
 xcode-select --install
 ```
-in a terminal to install the Xcode CLI tools. Then, install Homebrew:
+in a terminal to install the Xcode CLI tools. Next, install Homebrew
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
-(or use the [pkg installer](https://github.com/Homebrew/brew/releases/latest) if you dislike curl | bash.)
+(or use the [pkg installer](https://github.com/Homebrew/brew/releases/latest) if you dislike curl | bash).
 
 Use Homebrew to install the required build tools:
 ```
