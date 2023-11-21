@@ -1,15 +1,14 @@
 **Note:** This is only a one-time setup guide. For actually building KeePassXC, please refer to our [build guide](Building-KeePassXC).
 
-### Install the build environment
+### Install the build toolchain
 
-Install Homebrew (it is the easiest way to install the required packages on macOS):
+First, install Xcode from the AppStore and run
+```
+xcode-select --install
+```
+in a terminal to install the Xcode CLI tools. Next, install Homebrew and use it to install the remaining build tools:
 ```
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-```
-
-Next, install the needed build tools:
-
-```
 brew install cmake asciidoctor
 ```
 
@@ -23,7 +22,6 @@ To install the actual build dependencies, there are two options:
 #### Option 1: Install build dependencies via Homebrew
 
 Open a terminal and run:
-
 ```
 brew install qt@5 argon2 botan qrencode readline minizip
 ```
@@ -31,22 +29,18 @@ brew install qt@5 argon2 botan qrencode readline minizip
 #### Option 2: Install build dependencies via vcpkg
 
 Set up vcpkg in a location of your choosing:
-
 ```
 git clone https://github.com/Microsoft/vcpkg.git
 ./vcpkg/bootstrap-vcpkg.sh
 ```
 
 Install pkg-config and (optionally) the vcpkg stub package via Homebrew:
-
 ```
 brew install pkg-config vcpkg
 ```
-
 If you installed the vcpkg stub package, set the ``VCPKG_ROOT` environment variable to your install location. You can then run the `vcpkg` from anywhere, given that Homebrew is in your `PATH`. Otherwise, call the `vcpkg` binary with its full path.
 
 Finally, compile and install the actual build dependencies:
-
 ```
 vcpkg install argon2 botan minizip qt5 qt5-svg qt5-tools qt5-imageformats \
     qt5-translations readline zlib libqrencode
@@ -55,13 +49,11 @@ vcpkg install argon2 botan minizip qt5 qt5-svg qt5-tools qt5-imageformats \
 ### Update your environment regularly
 
 Homebrew:
-
 ```
 brew update && brew upgrade
 ```
 
 vcpkg:
-
 ```
 cd vcpkg && git pull && ./vcpkg update
 ```
