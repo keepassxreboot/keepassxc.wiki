@@ -6,9 +6,12 @@ First, install Xcode from the AppStore and run
 ```
 xcode-select --install
 ```
-in a terminal to install the Xcode CLI tools. Next, install Homebrew and use it to install the remaining build tools:
+in a terminal to install the Xcode CLI tools. Then, install Homebrew:
 ```
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
+Use Homebrew to install the required build tools:
+```
 brew install cmake asciidoctor
 ```
 
