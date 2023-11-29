@@ -49,7 +49,7 @@ Finally, compile and install the actual build dependencies. Since Qt is extremel
 The following packages need to be installed:
 ```
 vcpkg install argon2 botan minizip qt5 qt5-svg qt5-tools qt5-imageformats \
-    qt5-translations readline zlib libqrencode
+    qt5-macextras qt5-translations readline zlib libqrencode
 ```
 
 ### Update your environment regularly
