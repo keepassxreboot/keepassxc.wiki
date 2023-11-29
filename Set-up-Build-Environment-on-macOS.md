@@ -44,7 +44,9 @@ brew install pkg-config vcpkg
 ```
 If you installed the vcpkg stub package, set the `VCPKG_ROOT` environment variable to your install location. You can then run the `vcpkg` command from anywhere, given that Homebrew is in your `PATH`. Otherwise, call the `vcpkg` binary with its full path.
 
-Finally, compile and install the actual build dependencies:
+Finally, compile and install the actual build dependencies. Since Qt is extremely picky, you have to set your vcpkg triplet to either `x64-osx-release` or `arm64-osx-release` (depending on your architecture). The default `x64-osx` or `am64-osx` triplets do not work and will result only in nonsensical build failures. You can ask vcpkg to use a different triplet either by setting the `VCPKG_DEFAULT_TRIPLET` environment variable or by passing it via the `--triplet` parameter to the `vcpkg install` call.
+
+The following packages need to be installed.
 ```
 vcpkg install argon2 botan minizip qt5 qt5-svg qt5-tools qt5-imageformats \
     qt5-translations readline zlib libqrencode
