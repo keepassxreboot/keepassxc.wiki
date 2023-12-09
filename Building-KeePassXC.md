@@ -2,10 +2,10 @@
 
 KeePassXC supports the following Operating Systems:
 * Windows 10 and 11
-* MacOS 10.15+
+* MacOS 11.0+
 * Linux (Ubuntu 18.04+/Debian Buster+/Mint 19+/Fedora 33+/RHEL 7+/CentOS 7+/Arch)
 
-The following build tools must exist within your PATH:
+The following build tools must exist in your PATH:
 
 * cmake (>= 3.10.0)
 * make (>= 4.2) or ninja (>= 1.10)
