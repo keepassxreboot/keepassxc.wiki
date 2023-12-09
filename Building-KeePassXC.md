@@ -113,7 +113,7 @@ cmake -G "MSYS Makefiles -DWITH_XC_ALL=ON -DCMAKE_BUILD_TYPE=Release ..
 make -j8 package
 ```
 
-If using MSVC, you may have to add `-DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake` to your `cmake` command to install all required dependencies automatically
+If using MSVC, you have to add `-DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake` to the `cmake` command to automatically download and install all required build and runtime dependencies locally to your build directory before compiling KeePassXC.
 
 
 ## 3. Running tests
