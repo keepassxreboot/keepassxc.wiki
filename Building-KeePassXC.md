@@ -103,15 +103,18 @@ If you installed Qt5 via Homebrew and CMake fails to find your Qt installation, 
 When building with ASAN support on macOS, you need to use `export ASAN_OPTIONS=detect_leaks=0` before running the tests (LSAN is no supported on macOS).
 
 ### Windows
-The preferred way to build on Windows is using MSVC. To install all required dependencies automatically, you may have to add `-DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake` to your `cmake` command.
+The preferred way to build on Windows is using MSVC, for which you have to open an _MSVC Tools Command Prompt_. If instead, you are using MSYS2, open a _MSYS2 MinGW_ terminal (*not* _MSYS2 MSYS_ which is the default).
 
-If you are using MSYS2, open a _MSYS2 MinGW_ terminal (*not* _MSYS2 MSYS_ which is the default), download and unpack the source code as described in the [Linux](#linux) section, change into the source code directory and run:
+Download and unpack the source code as described in the [Linux](#linux) section. To build KeePassXC, change into the source code directory and run:
 ```
 mkdir build
 cd build
 cmake -G "MSYS Makefiles -DWITH_XC_ALL=ON -DCMAKE_BUILD_TYPE=Release ..
 make -j8 package
 ```
+
+If using MSVC, you may have to add `-DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake` to your `cmake` command to install all required dependencies automatically
+
 
 ## 3. Running tests
 If you compiled KeePassXC with the CMake flags `-DWITH_TESTS=ON` and `-DWITH_GUI_TESTS=ON`, you can run our unit test suite with:
