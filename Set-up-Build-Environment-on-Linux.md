@@ -32,7 +32,7 @@ On **Debian/Ubuntu**:
 ```bash
 sudo apt install qtbase5-dev qtbase5-private-dev qttools5-dev qttools5-dev-tools \
     libqt5svg5-dev libargon2-dev libminizip-dev libbotan-2-dev libqrencode-dev \
-    zlib1g-dev libreadline-dev libpcsclite-dev libusb-1.0-0-dev \
+    libkeyutils-dev zlib1g-dev libreadline-dev libpcsclite-dev libusb-1.0-0-dev \
     libxi-dev libxtst-dev  libqt5x11extras5-dev
 ```
 **Ubuntu 18.04 and below** replace ```libargon2-dev``` with ```libargon2-0-dev```
@@ -42,7 +42,7 @@ On **Fedora/RHEL/CentOS**:
 ```bash
 sudo dnf install qt5-qtbase-devel qt5-qtbase-private-devel qt5-linguist qt5-qttools \
     qt5-qtsvg-devel libargon2-devel qrencode-devel botan2-devel readline-devel \
-    zlib-devel pcsc-lite-devel libusb1-devel libXi-devel \
+    keyutils-libs-devel zlib-devel pcsc-lite-devel libusb1-devel libXi-devel \
     libXtst-devel qt5-qtx11extras-devel minizip-compat-devel
 ```
 
@@ -51,7 +51,7 @@ sudo dnf install qt5-qtbase-devel qt5-qtbase-private-devel qt5-linguist qt5-qtto
 On **Arch Linux**:
 ```bash
 sudo pacman -S qt5-base qt5-tools argon2 botan qrencode zlib readline \
-    pcsclite libusb libxi libxtst qt5-x11extras minizip
+    keyutils pcsclite libusb libxi libxtst qt5-x11extras minizip
 ```
 
 ### Update your environment regularly
