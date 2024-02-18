@@ -81,11 +81,15 @@ Download and unpack the source code as described in the [Linux](#linux) section,
 ```
 mkdir build
 cd build
-cmake -DCMAKE_BUILD_TYPE=Release -DWITH_XC_ALL=ON ..
+cmake \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_TOOLCHAIN_FILE=${VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake \
+  -DVCPKG_TARGET_TRIPLET=arm64-osx-dynamic-release
+  -DWITH_XC_ALL=ON \
+  ..
 make -j8 package
 ```
-
-If you have `vcpkg` installed, add `-DCMAKE_TOOLCHAIN_FILE=${VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake` to the `cmake` command to automatically download and install all required build and runtime dependencies locally to your build directory before compiling KeePassXC.
+Make sure that `${VCPKG_ROOT}` points to your vcpkg installation. Omit `DCMAKE_TOOLCHAIN_FILE` and `-DVCPKG_TARGET_TRIPLET` if you installed dependencies via Homebrew. Replace `arm64-osx-dynamic-release` with `x64-osx-dynamic-release` if you compile for Intel Macs.
 
 If you installed Qt5 via Homebrew and CMake fails to find your Qt installation, you can specify it manually by adding the following parameter:
 
@@ -100,11 +104,14 @@ Download and unpack the source code as described in the [Linux](#linux) section.
 ```
 mkdir build
 cd build
-cmake -G "MSYS Makefiles -DWITH_XC_ALL=ON -DCMAKE_BUILD_TYPE=Release ..
+cmake \
+  -G "MSYS Makefiles \
+  -DWITH_XC_ALL=ON \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake ..
 make -j8 package
 ```
-
-If using MSVC, you have to add `-DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake` to the `cmake` command to automatically download and install all required build and runtime dependencies locally to your build directory before compiling KeePassXC.
+If you build with MSVC, make sure that `-DCMAKE_TOOLCHAIN_FILE` points to the correct path of your vcpkg installation. If instead, you build with Msys2, omit it altogether.
 
 
 ## 3. Running tests
