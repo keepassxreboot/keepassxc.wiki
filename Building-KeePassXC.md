@@ -85,8 +85,7 @@ cmake \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_TOOLCHAIN_FILE=${VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake \
   -DVCPKG_TARGET_TRIPLET=arm64-osx-dynamic-release
-  -DWITH_XC_ALL=ON \
-  ..
+  -DWITH_XC_ALL=ON ..
 make -j8 package
 ```
 Make sure that `${VCPKG_ROOT}` points to your vcpkg installation. Omit `DCMAKE_TOOLCHAIN_FILE` and `-DVCPKG_TARGET_TRIPLET` if you installed dependencies via Homebrew. Replace `arm64-osx-dynamic-release` with `x64-osx-dynamic-release` if you compile for Intel Macs.
