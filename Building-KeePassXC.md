@@ -106,13 +106,14 @@ Download and unpack the source code as described in the [Linux](#linux) section.
 mkdir build
 cd build
 cmake \
-  -G "MSYS Makefiles \
   -DWITH_XC_ALL=ON \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake ..
 make -j8 package
 ```
 If you build with MSVC, make sure that `-DCMAKE_TOOLCHAIN_FILE` points to the correct path of your vcpkg installation. If instead, you build with Msys2, omit it altogether.
+
+If you build with MSys2, add `-G "MSYS Makefiles`.
 
 
 ## 3. Running tests
