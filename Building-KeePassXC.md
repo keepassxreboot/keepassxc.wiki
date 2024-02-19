@@ -105,7 +105,7 @@ Download and unpack the source code as described in the [Linux](#linux) section.
 ```
 mkdir build
 cd build
-cmake ^
+cmake `
   -DWITH_XC_ALL=ON `
   -DCMAKE_BUILD_TYPE=Release `
   -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake `
