@@ -105,10 +105,15 @@ Download and unpack the source code as described in the [Linux](#linux) section.
 ```
 mkdir build
 cd build
-cmake -DWITH_XC_ALL=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake ..
-make -j8 package
+cmake -G Ninja -DWITH_XC_ALL=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake ..
+ninja -j8
 ```
 Make sure that `-DCMAKE_TOOLCHAIN_FILE` points to the correct path of your vcpkg installation.
+
+To package the build into a ZIP and MSI distributable use:
+```
+cpack -G ZIP;MSI
+```
 
 If you build with Msys2, omit `-DCMAKE_TOOLCHAIN_FILE` and `-DVCPKG_TARGET_TRIPLET` altogether and add `-G "MSYS Makefiles"` instead.
 
