@@ -35,7 +35,7 @@ _Building using MSYS is deprecated, we no longer recommend this method._
 
 ### Install the build environment
 
-* Download MSYS2 64bit: http://msys2.github.io/
+* Download MSYS2 64bit: https://www.msys2.org/
 * Start MSYS2 shell
 * Update the system packages: `pacman --needed -Sy bash pacman pacman-mirrors msys2-runtime`
 * Restart MSYS2 shell
