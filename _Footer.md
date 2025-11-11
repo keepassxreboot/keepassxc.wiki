@@ -1,1 +1,1 @@
-Copyright (C) 2016-2023 KeePassXC Team
+Copyright (C) 2016-2025 KeePassXC Team
