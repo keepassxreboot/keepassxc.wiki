@@ -16,15 +16,15 @@ This is a checklist of all the steps to perform for building and publishing a re
      ```
      ./release-tool build-src {VERSION}
      ```
-- [ ] *Windows:* Build amd64 + arm64 binaries:
+- [ ] *Windows:* Build `amd64` and `arm64` binaries:
      ```
      ./release-tool build {VERSION} --sign --sign-identity {ID} --platform-target [arm64|amd64]
      ```
-- [ ] *macOS:* Build x86_64 + arm64 binaries:
+- [ ] *macOS:* Build `x86_64` and `arm64` binaries:
      ```
      ./release-tool build {VERSION} --sign --notarize --platform-target [x86_64|arm64]
      ```
-- [ ] *AppImage:* Pull current CI image and build amd64 binary:
+- [ ] *AppImage:* Pull current CI image and build `amd64` binary:
      ```
      docker pull ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15
      ./release-tool build {VERSION} --appimage \
