@@ -6,7 +6,7 @@ This is a checklist of all the steps to perform for building and publishing a re
 - [ ] Update `CHANGELOG.md`.
 - [ ] Add new version to `share/linux/org.keepassxc.KeePassXC.appdata.xml` and copy changelog as XML list.
 - [ ] Add output of `./release-tool.py i18n tx-list-translators` to `src/gui/AboutDialog.cpp` and commit the changes.
-- [ ] Update list of (VIP) Patreon supporters and GitHub sponsors to `src/gui/AboutDialog.cpp` and commit the changes.
+- [ ] Update list of (VIP) Patreon supporters and GitHub sponsors in `src/gui/AboutDialog.cpp` and commit the changes.
 - [ ] Run `./release-tool check {VERSION}` and fix any reported errors.
 - [ ] Pull and commit translations with `./release-tool.py i18n tx-pull --commit`.
 - [ ] Tag the new release with `./release-tool.py tag {VERSION}` and push tags as instructed.
