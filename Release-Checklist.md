@@ -13,7 +13,7 @@ This is a checklist of all the steps to perform before and after building a rele
 
 ## Build Steps
 - [ ] *AppImage:* Pull current CI build image with `docker pull ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15`.
-- [ ] *AppImage:* Build binaries with `./release-tool build {VERSION} -d ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15`
+- [ ] *AppImage:* Build binaries with `./release-tool build -d ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15 {VERSION}`
 - [ ] *Other platforms:* Build binaries with `./release-tool build {VERSION}`.
 - [ ] Build source bundle with `./release-tool build-src {VERSION}`.
 
