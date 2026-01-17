@@ -40,6 +40,7 @@ This is a checklist of all the steps to perform for building and publishing a re
 - [ ] Sign binaries and src bundle with `./release-tool gpgsign {FILES...}`.
 - [ ] Upload src bundle, binaries, and signatures/digests to GitHub.
 - [ ] Submit Ubuntu PPA builds.
-- [ ] Submit Flatpak and Snap builds.
+- [ ] Submit Flatpak build.
+- [ ] Submit Snap build.
 - [ ] Submit Microsoft store update.
 - [ ] Publish blog post.
