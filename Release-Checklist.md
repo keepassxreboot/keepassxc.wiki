@@ -13,7 +13,7 @@ This is a checklist of all the steps to perform for building and publishing a re
 
 ## Build Steps
 - [ ] Build source bundle with `./release-tool build-src {VERSION}`.
-- [ ] *Windows:* Build binaries with `./release-tool build {VERSION} --sign --platform-target {amd64|arm64}`
+- [ ] *Windows:* Build amd64 and arm64 binaries with `./release-tool build {VERSION} --sign --sign-identity {ID} --platform-target {PLATFORM}`
 - [ ] *macOS:* Build binaries with `./release-tool build {VERSION} --sign --notarize`
 - [ ] *AppImage:* Pull current CI build image with `docker pull ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15`.
 - [ ] *AppImage:* Build binaries with `./release-tool build {VERSION} --docker-image ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15`
