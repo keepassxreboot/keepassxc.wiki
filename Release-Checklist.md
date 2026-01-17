@@ -14,7 +14,7 @@ This is a checklist of all the steps to perform for building and publishing a re
 ## Build Steps
 - [ ] Build source bundle: 
      ```
-     ./release-tool build-src {VERSION}`
+     ./release-tool build-src {VERSION}
      ```
 - [ ] *Windows:* Build amd64 + arm64 binaries:
      ```
