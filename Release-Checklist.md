@@ -3,7 +3,7 @@ This is a checklist of all the steps to perform for building and publishing a re
 ## Before Build
 - [ ] Backport all pending changes to the `release/2.{MAJOR_VERSION}.x` branch.
 - [ ] Update list of (VIP) Patreon supporters and GitHub sponsors in `src/gui/AboutDialog.cpp`. Collect the changes from all maintainers in a PR targeting the release branch.
-- [ ] Add output of `./release-tool.py i18n tx-list-translators` to `src/gui/AboutDialog.cpp` and commit changes to supporter PR. Approve and merge the PR.
+- [ ] Add output of `./release-tool.py i18n tx-list-translators --resource master` to `src/gui/AboutDialog.cpp` and commit changes to supporter PR. Approve and merge the PR.
 - [ ] Update version number in `CMakeLists.txt` and `vcpkg.json`.
 - [ ] Update `CHANGELOG.md`.
 - [ ] Add new version to `share/linux/org.keepassxc.KeePassXC.appdata.xml` and copy changelog as XML list.
