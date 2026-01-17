@@ -26,4 +26,5 @@ This is a checklist of all the steps to perform for building and publishing a re
 - [ ] Upload src bundle, binaries, and signatures/digests to GitHub.
 - [ ] Submit Ubuntu PPA builds.
 - [ ] Submit Flatpak and Snap builds.
+- [ ] Submit Microsoft store update.
 - [ ] Publish blog post.
