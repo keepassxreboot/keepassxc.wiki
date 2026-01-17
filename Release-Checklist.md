@@ -1,4 +1,4 @@
-This is a checklist of all the steps to perform before and after building a release.
+This is a checklist of all the steps to perform for building and publishing a release.
 
 ## Before Build
 - [ ] Backport all pending changes to the `release/2.{MAJOR_VERSION}.x` branch.
