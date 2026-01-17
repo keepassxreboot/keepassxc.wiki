@@ -1,28 +1,30 @@
 This is a checklist of all the steps to perform before and after building a release.
 
 ## Before Build
-- [ ] Backport all pending changes to the `release/2.{MAJOR_VERSION}.x` branch
-- [ ] Update version number in `CMakeLists.txt` and `vcpkg.json`
-- [ ] Update `CHANGELOG.md`
-- [ ] Add new version to `share/linux/org.keepassxc.KeePassXC.appdata.xml` and copy changelog as XML list
-- [ ] Add output of `./release-tool.py i18n tx-list-translators` to `src/gui/AboutDialog.cpp` and commit the changes
-- [ ] Update list of (VIP) Patreon supporters and GitHub sponsors to `src/gui/AboutDialog.cpp` and commit the changes
-- [ ] Run `./release-tool check {VERSION}` and fix any reported errors
-- [ ] Pull and commit translations with `./release-tool.py i18n tx-pull --commit`
-- [ ] Tag the new release with `./release-tool.py tag {VERSION}` and push tags as instructed
+- [ ] Backport all pending changes to the `release/2.{MAJOR_VERSION}.x` branch.
+- [ ] Update version number in `CMakeLists.txt` and `vcpkg.json`.
+- [ ] Update `CHANGELOG.md`.
+- [ ] Add new version to `share/linux/org.keepassxc.KeePassXC.appdata.xml` and copy changelog as XML list.
+- [ ] Add output of `./release-tool.py i18n tx-list-translators` to `src/gui/AboutDialog.cpp` and commit the changes.
+- [ ] Update list of (VIP) Patreon supporters and GitHub sponsors to `src/gui/AboutDialog.cpp` and commit the changes.
+- [ ] Run `./release-tool check {VERSION}` and fix any reported errors.
+- [ ] Pull and commit translations with `./release-tool.py i18n tx-pull --commit`.
+- [ ] Tag the new release with `./release-tool.py tag {VERSION}` and push tags as instructed.
 
 ## Build Steps
-- [ ] Build binaries with `./release-tool build {VERSION}`.
-- [ ] Build source bundle with `./release-tool build-src {VERSION}`
+- [ ] *AppImage:* Pull current CI build image with `docker pull ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15`..
+- [ ] *AppImage:* Build binaries with `./release-tool build {VERSION} -d ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15`
+- [ ] *Other platforms:* Build binaries with `./release-tool build {VERSION}`.
+- [ ] Build source bundle with `./release-tool build-src {VERSION}`.
 
 ## After Build
-- [ ] Test install/run the built binaries (main and CLI)
-- [ ] Check settings dialog and passphrase generator for correct bundling of translations and word lists
-- [ ] *Windows:* Check correct bundling of all DLLs
-- [ ] *AppImage:* Check existence of Auto-Type tab on X11
-- [ ] Check all binaries with [VirusTotal](https://www.virustotal.com/gui/home/upload)
-- [ ] Sign all build artefacts with `./release-tool gpgsign {FILES...}`
-- [ ] Upload src bundle, binaries, and signatures/digests to GitHub
-- [ ] Submit Ubuntu PPA builds
-- [ ] Submit Flatpak and Snap builds
-- [ ] Publish blog post
+- [ ] Test install/run the built binaries (main and CLI).
+- [ ] Check settings dialog and passphrase generator for correct bundling of translations and word lists.
+- [ ] *Windows:* Check correct bundling of all DLLs.
+- [ ] *AppImage:* Check existence of Auto-Type tab on X11.
+- [ ] Check all binaries with [VirusTotal](https://www.virustotal.com/gui/home/upload).
+- [ ] Sign all build artefacts with `./release-tool gpgsign {FILES...}`.
+- [ ] Upload src bundle, binaries, and signatures/digests to GitHub.
+- [ ] Submit Ubuntu PPA builds.
+- [ ] Submit Flatpak and Snap builds.
+- [ ] Publish blog post.
