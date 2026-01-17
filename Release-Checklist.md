@@ -12,7 +12,7 @@ This is a checklist of all the steps to perform for building and publishing a re
 - [ ] Tag the new release with `./release-tool.py tag {VERSION}` and push tags as instructed.
 
 ## Build Steps
-- [ ] Build source bundle: 
+- [ ] Build src bundle: 
      ```
      ./release-tool build-src {VERSION}
      ```
