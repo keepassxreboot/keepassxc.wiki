@@ -12,11 +12,23 @@ This is a checklist of all the steps to perform for building and publishing a re
 - [ ] Tag the new release with `./release-tool.py tag {VERSION}` and push tags as instructed.
 
 ## Build Steps
-- [ ] Build source bundle: `./release-tool build-src {VERSION}`.
-- [ ] *Windows:* Build amd64 + arm64 binaries: `./release-tool build {VERSION} --sign --sign-identity {ID} --platform-target [arm64|amd64]`.
-- [ ] *macOS:* Build amd64 + arm64 binaries: `./release-tool build {VERSION} --sign --notarize --platform-target [x86_64|arm64]`.
-- [ ] *AppImage:* Pull CI build image: `docker pull ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15`.
-- [ ] *AppImage:* Build amd64 binary: `./release-tool build {VERSION} --docker-image ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15`.
+- [ ] Build source bundle: 
+      ```
+      ./release-tool build-src {VERSION}`
+      ```
+- [ ] *Windows:* Build amd64 + arm64 binaries:
+      ```
+      ./release-tool build {VERSION} --sign --sign-identity {ID} --platform-target [arm64|amd64]
+      ```
+- [ ] *macOS:* Build amd64 + arm64 binaries:
+      ```
+      ./release-tool build {VERSION} --sign --notarize --platform-target [x86_64|arm64]
+      ```
+- [ ] *AppImage:* Pull current CI image and build amd64 binary:
+      ```
+      docker pull ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15
+      ./release-tool build {VERSION} --docker-image ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15
+      ```
 
 ## After Build
 - [ ] Test install/run the built binaries (main and CLI).
