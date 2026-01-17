@@ -20,7 +20,7 @@ This is a checklist of all the steps to perform for building and publishing a re
      ```
      ./release-tool build {VERSION} --sign --sign-identity {ID} --platform-target [arm64|amd64]
      ```
-- [ ] *macOS:* Build amd64 + arm64 binaries:
+- [ ] *macOS:* Build x86_64 + arm64 binaries:
      ```
      ./release-tool build {VERSION} --sign --notarize --platform-target [x86_64|arm64]
      ```
