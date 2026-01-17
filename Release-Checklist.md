@@ -12,9 +12,11 @@ This is a checklist of all the steps to perform for building and publishing a re
 - [ ] Tag the new release with `./release-tool.py tag {VERSION}` and push tags as instructed.
 
 ## Build Steps
-- [ ] *AppImage:* Pull current CI build image with `docker pull ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15`.
-- [ ] Build binaries with `./release-tool build {VERSION}` (*AppImage:* Use build image with `-d`).
 - [ ] Build source bundle with `./release-tool build-src {VERSION}`.
+- [ ] *Windows:* Build binaries with `./release-tool build {VERSION} --sign --platform-target {amd64|arm64}`
+- [ ] *macOS:* Build binaries with `./release-tool build {VERSION} --sign --notarize`
+- [ ] *AppImage:* Pull current CI build image with `docker pull ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15`.
+- [ ] *AppImage:* Build binaries with `./release-tool build {VERSION} --docker-image ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15`
 
 ## After Build
 - [ ] Test install/run the built binaries (main and CLI).
