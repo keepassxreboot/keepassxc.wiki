@@ -12,11 +12,11 @@ This is a checklist of all the steps to perform for building and publishing a re
 - [ ] Tag the new release with `./release-tool.py tag {VERSION}` and push tags as instructed.
 
 ## Build Steps
-- [ ] Build source bundle with `./release-tool build-src {VERSION}`.
-- [ ] *Windows:* Build amd64 and arm64 binaries with `./release-tool build {VERSION} --sign --sign-identity {ID} --platform-target {PLATFORM}`
-- [ ] *macOS:* Build binaries with `./release-tool build {VERSION} --sign --notarize`
-- [ ] *AppImage:* Pull current CI build image with `docker pull ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15`.
-- [ ] *AppImage:* Build binaries with `./release-tool build {VERSION} --docker-image ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15`
+- [ ] Build source bundle: `./release-tool build-src {VERSION}`.
+- [ ] *Windows:* Build amd64 + arm64 binaries: `./release-tool build {VERSION} --sign --sign-identity {ID} --platform-target [arm64|amd64]`.
+- [ ] *macOS:* Build amd64 + arm64 binaries: `./release-tool build {VERSION} --sign --notarize --platform-target [x86_64|arm64]`.
+- [ ] *AppImage:* Pull CI build image: `docker pull ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15`.
+- [ ] *AppImage:* Build amd64 binary: `./release-tool build {VERSION} --docker-image ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15`.
 
 ## After Build
 - [ ] Test install/run the built binaries (main and CLI).
