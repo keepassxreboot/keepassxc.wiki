@@ -16,8 +16,8 @@ This is a checklist of all the steps to perform before and after building a rele
 - [ ] Check settings dialog and passphrase generator for correct bundling of translations and word lists
 - [ ] *Windows:* Check correct bundling of all DLLs
 - [ ] *AppImage:* Check existence of Auto-Type tab on X11
-- [ ] Sign all binaries with `./release-tool gpgsign {FILES...}`
-- [ ] Upload src bundl, binaries, and signatures/digests to GitHub
+- [ ] Sign all build artefacts with `./release-tool gpgsign {FILES...}`
+- [ ] Upload src bundle, binaries, and signatures/digests to GitHub
 - [ ] Submit Ubuntu PPA builds
 - [ ] Submit Flatpak and Snap builds
 - [ ] Publish blog post
