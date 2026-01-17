@@ -1,6 +1,6 @@
 This is a checklist of all the steps to perform before and after building a release.
 
-## Before build
+## Before Build
 - [ ] Backport all pending changes to the `release/2.{MAJOR_VERSION}.x` branch
 - [ ] Update version number in `CMakeLists.txt` and `vcpkg.json`
 - [ ] Update `CHANGELOG.md`
@@ -11,7 +11,11 @@ This is a checklist of all the steps to perform before and after building a rele
 - [ ] Pull and commit translations with `./release-tool.py i18n tx-pull --commit`
 - [ ] Tag the new release with `./release-tool.py tag {VERSION}` and push tags as instructed
 
-## After build
+## Build Steps
+- [ ] Build binaries with `./release-tool build {VERSION}`.
+- [ ] Build source bundle with `./release-tool build-src {VERSION}`
+
+## After Build
 - [ ] Test install/run the built binaries (main and CLI)
 - [ ] Check settings dialog and passphrase generator for correct bundling of translations and word lists
 - [ ] *Windows:* Check correct bundling of all DLLs
