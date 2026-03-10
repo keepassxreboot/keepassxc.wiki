@@ -25,9 +25,9 @@ This is a checklist of all the steps to perform for building and publishing a re
      ```
 - [ ] *AppImage:* Pull current CI image and build `amd64` binary:
      ```
-     docker pull ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15
+     docker pull ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.12
      ./release-tool build {VERSION} --appimage \
-         --docker-image ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.15
+         --docker-image ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.12
      ```
 
 ## After Build
