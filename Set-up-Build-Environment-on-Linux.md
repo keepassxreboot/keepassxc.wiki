@@ -48,8 +48,8 @@ sudo dnf install qt5-qtbase-devel qt5-qtbase-private-devel qt5-linguist qt5-qtto
 
 On **Arch Linux**:
 ```bash
-sudo pacman -S qt5-base qt5-tools qt5-svg argon2 botan qrencode zlib readline \
-    keyutils pcsclite libusb libxi libxtst qt5-x11extras minizip
+sudo pacman -S qt6-base qt6-tools qt6-svg argon2 botan qrencode zlib readline \
+    keyutils pcsclite libusb libxi libxtst minizip
 ```
 
 ### Update your environment regularly
