@@ -58,7 +58,7 @@ pacman -S git make mingw-w64-$(uname -m)-gcc mingw-w64-$(uname -m)-toolchain \
 Open an MSYS2 shell:
 
 ```
-pacman -S mingw-w64-$(uname -m)-qt5 \
+pacman -S mingw-w64-$(uname -m)-qt6 \
     mingw-w64-$(uname -m)-libbotan mingw-w64-$(uname -m)-zlib \
     mingw-w64-$(uname -m)-argon2 mingw-w64-$(uname -m)-qrencode
 ```
