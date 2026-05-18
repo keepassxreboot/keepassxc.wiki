@@ -38,10 +38,9 @@ sudo apt install qt6-base-dev qt6-svg-dev qt6-tools-dev libusb-1.0-0-dev \
 On **Fedora/RHEL/CentOS**:
 
 ```bash
-sudo dnf install qt5-qtbase-devel qt5-qtbase-private-devel qt5-linguist qt5-qttools \
-    qt5-qtsvg-devel libargon2-devel qrencode-devel botan3-devel readline-devel \
-    keyutils-libs-devel zlib-devel pcsc-lite-devel libusb1-devel libXi-devel \
-    libXtst-devel qt5-qtx11extras-devel minizip-compat-devel
+sudo dnf install qt6-qtbase-devel qt6-qtsvg-devel qt6-qttools-devel botan3-devel \
+    minizip-compat-devel pcsc-lite-devel libusb1-devel keyutils-libs-devel libXi-devel \
+    libXtst-devel qrencode-devel
 ```
 
 **CentOS** requires more up-to-date packages, provided here: https://copr.fedorainfracloud.org/coprs/bugzy/keepassxc/
