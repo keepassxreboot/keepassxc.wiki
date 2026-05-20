@@ -38,7 +38,8 @@ sudo apt install qt6-base-dev qt6-svg-dev qt6-tools-dev libusb-1.0-0-dev \
 On **Ubuntu 22 LTS (Jammy)**, make sure these are installed:
 ```bash
 sudo apt install libbotan-2-dev qt6-base-dev qt6-base-private-dev qt6-tools-dev \
-        qt6-base-dev-tools qt6-tools-dev-tools qt6-l10n-tools libqt6svg6-dev
+        qt6-base-dev-tools qt6-tools-dev-tools qt6-l10n-tools libqt6svg6-dev \
+        libreadline-dev
 ```
 
 On **Fedora/RHEL/CentOS**:
