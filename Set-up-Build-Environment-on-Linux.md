@@ -32,7 +32,7 @@ On **Debian/Ubuntu**:
 ```bash
 sudo apt install qt6-base-dev qt6-svg-dev qt6-tools-dev libusb-1.0-0-dev \
     libbotan-3-dev zlib1g-dev libminizip-dev libpcsclite-dev libkeyutils-dev \
-    libxi-dev libxtst-dev libqrencode-dev libxkb-common-dev
+    libxi-dev libxtst-dev libqrencode-dev libxkbcommon-dev
 ```
 
 On **Ubuntu 22 LTS (Jammy)**, make sure these are installed:
