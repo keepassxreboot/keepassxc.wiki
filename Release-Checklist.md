@@ -34,7 +34,7 @@ This is a checklist of all the steps to perform for building and publishing a re
 - [ ] Test install/run the built binaries (main and CLI).
 - [ ] Check settings dialog and passphrase generator for correct bundling of translations and word lists.
 - [ ] *Windows:* Check correct bundling of all DLLs.
-- [ ] *AppImage:* Check existence of Auto-Type tab on X11.
+- [ ] *AppImage:* Check existence of Auto-Type tab.
 - [ ] Check binaries and src bundle with [VirusTotal](https://www.virustotal.com/gui/home/upload).
 - [ ] Sign binaries and src bundle with `./release-tool gpgsign {FILES...}`.
 - [ ] Upload src bundle, binaries, and signatures/digests to GitHub.
