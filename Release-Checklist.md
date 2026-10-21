@@ -13,20 +13,20 @@ This is a checklist of all the steps to perform for building and publishing a re
 ## Build Steps
 - [ ] Build src bundle: 
      ```
-     ./release-tool build-src {VERSION}
+     ./release-tool.py build-src {VERSION}
      ```
 - [ ] *Windows:* Build `amd64` and `arm64` binaries:
      ```
-     ./release-tool build {VERSION} --sign --sign-identity {ID} --platform-target [arm64|amd64]
+     ./release-tool.py build {VERSION} --sign --sign-identity {ID} [-p "arm64"]
      ```
 - [ ] *macOS:* Build `x86_64` and `arm64` binaries:
      ```
-     ./release-tool build {VERSION} --sign --notarize --platform-target [x86_64|arm64]
+     ./release-tool.py build {VERSION} --sign --notarize --platform-target [x86_64|arm64]
      ```
 - [ ] *AppImage:* Pull current CI image and build `amd64` and `aarch64` AppImages:
      ```
      docker pull ghcr.io/keepassxreboot/keepassxc-ci-docker:noble-qt6.4
-     ./release-tool build {VERSION} --appimage --platform-target [amd64|aarch64] \
+     ./release-tool.py build {VERSION} --appimage --platform-target [amd64|aarch64] \
          --docker-image ghcr.io/keepassxreboot/keepassxc-ci-docker:noble-qt6.4
      ```
 
