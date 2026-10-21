@@ -23,11 +23,11 @@ This is a checklist of all the steps to perform for building and publishing a re
      ```
      ./release-tool build {VERSION} --sign --notarize --platform-target [x86_64|arm64]
      ```
-- [ ] *AppImage:* Pull current CI image and build `amd64` binary:
+- [ ] *AppImage:* Pull current CI image and build `amd64` and `aarch64` AppImages:
      ```
-     docker pull ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.12
-     ./release-tool build {VERSION} --appimage \
-         --docker-image ghcr.io/keepassxreboot/keepassxc-ci-docker:focal-qt5.12
+     docker pull ghcr.io/keepassxreboot/keepassxc-ci-docker:noble-qt6.4
+     ./release-tool build {VERSION} --appimage --platform-target [amd64|aarch64] \
+         --docker-image ghcr.io/keepassxreboot/keepassxc-ci-docker:noble-qt6.4
      ```
 
 ## After Build
