@@ -43,4 +43,4 @@ This is a checklist of all the steps to perform for building and publishing a re
 - [ ] Submit Snap build.
 - [ ] Submit Microsoft store update.
 - [ ] Update Getting Started and User Guide on the website
-- [ ] Publish blog post.
+- [ ] Update downloads page and publish blog post.
