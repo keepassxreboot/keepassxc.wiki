@@ -28,7 +28,7 @@ To install the actual build dependencies, there are two options:
 
 Open a terminal and run:
 ```
-brew install qt argon2 botan qrencode readline minizip
+brew install qttools qtsvg botan qrencode readline minizip
 ```
 
 #### Option 2: Install build dependencies via vcpkg
