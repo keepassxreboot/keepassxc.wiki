@@ -54,7 +54,7 @@ Use the following guides to setup your build environment:
 * [Windows](Set-up-Build-Environment-on-Windows).
 
 ## 2. Building
-The following steps assume you have installed Qt through a package manager in a standard location where CMake can find it.
+The following steps assume you have installed Qt with a package manager in a standard location where CMake can find it.
 
 If Qt is not located in a default location (e.g., when installed manually from [qt.io](https://www.qt.io/development/download-qt-installer-oss)), you have to add `-DCMAKE_PREFIX_PATH=<PATH TO QT>` to your `cmake` command (e.g., `-DCMAKE_PREFIX_PATH="$HOME/Qt/6.11.1/macos`). Alternatively, you can set the `Qt6_DIR` environment variable to the Qt install location.
 
