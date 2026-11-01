@@ -128,7 +128,7 @@ make test
 _Note: the importcsv test requires a UTF-8 environment to run successfully._
 
 # Building using the Python release-tool
-Starting with version 2.7.11, KeePassXC ships with a python `release-tool.py` that automates building release packages from a specified release tag (the `--version parameter`). To see a help listing for the command, download and unpack the source code as described in the [Linux](#linux) section, change into the source directory and run `./release-tool.py`:
+Starting with version 2.7.11, KeePassXC ships with a python `release-tool.py` that automates building release packages from a specified release tag (the `--version parameter`). To see a help listing for the command, download and unpack the source code as described in the [Linux](#linux) section, change into the source directory and run `./release-tool.py build`:
 
 ```
 KeePassXC Release Preparation Tool
