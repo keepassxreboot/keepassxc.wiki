@@ -2,45 +2,45 @@
 
 KeePassXC supports the following Operating Systems:
 * Windows 10 and 11
-* MacOS 11.0+
-* Linux (Ubuntu 18.04+/Debian Buster+/Mint 19+/Fedora 33+/RHEL 7+/CentOS 7+/Arch)
+* MacOS 12.0+
+* Ubuntu Linux 22.04+
 
 The following build tools must exist in your PATH:
 
-* cmake (>= 3.10.0)
-* make (>= 4.2) or ninja (>= 1.10)
-* g++ (>= 4.9) or clang++ (>= 6.0)
-* asciidoctor (>= 2.0)
+* cmake (>= 3.22.1)
+* make (>= 4.3) or ninja (>= 1.10.1)
+* g++ (>= 11.2) or clang++ (>= 14.0)
+* asciidoctor (>= 2.0.16)
 
 Besides a working C++ toolchain, KeePassXC also has a number of direct build and runtime dependencies. For detailed information about how to install them, please see [Set up Your Build Environment](#1-set-up-your-build-environment) below.
 
 
 # Build Options
 
-KeePassXC comes with a variety of build options that can turn on/off features. Most notably, we allow you to build the application with all TCP/IP networking code disabled. Please note that we still require and link against Qt5's network library in order to use local named pipes on all operating systems. Each of these build options are supplied at the time of calling cmake. For example: ```cmake -DWITH_XC_AUTOTYPE=ON -DWITH_XC_NETWORKING=OFF -DWITH_XC_KEESHARE=ON ..```
+KeePassXC comes with a variety of build options that can turn on/off features. Most notably, we allow you to build the application with all TCP/IP networking code disabled. Please note that we still require and link against Qt5's network library in order to use local named pipes on all operating systems. Each of these build options are supplied at the time of calling cmake.
 
 ```
--DWITH_XC_AUTOTYPE=[ON|OFF] Enable/Disable Auto-Type (default: ON)
--DWITH_XC_YUBIKEY=[ON|OFF] Enable/Disable YubiKey HMAC-SHA1 authentication support (default: OFF)
--DWITH_XC_BROWSER=[ON|OFF] Enable/Disable KeePassXC-Browser extension support (default: OFF)
--DWITH_XC_NETWORKING=[ON|OFF] Enable/Disable Networking support (e.g., favicon downloading) (default: OFF)
--DWITH_XC_SSHAGENT=[ON|OFF] Enable/Disable SSHAgent support (default: OFF)
--DWITH_XC_FDOSECRETS=[ON|OFF] (Linux Only) Enable/Disable Freedesktop.org Secrets Service support (default:OFF)
--DWITH_XC_KEESHARE=[ON|OFF] Enable/Disable KeeShare group synchronization extension (default: OFF)
--DWITH_XC_ALL=[ON|OFF] Enable/Disable compiling all plugins above (default: OFF)
+-DKPXC_MINIMAL=[ON|OFF] Build KeePassXC with the minimal feature set required for basic usage (default: OFF)
+-DKPXC_FEATURE_BROWSER=[ON|OFF] Browser integration and passkeys support (default: ON
+-DKPXC_FEATURE_SSHAGENT=[ON|OFF] SSH Agent integration (default: ON)
+-DKPXC_FEATURE_FDOSECRETS=[ON|OFF] freedesktop.org Secret Service integration; replace system keyring (default: ON)
+-DKPXC_FEATURE_NETWORK=[ON|OFF] Include code that reaches out to external networks (e.g. downloading icons (default: ON)
+-DKPXC_FEATURE_UPDATES=[ON|OFF] Include automatic update checks; disable for managed distributions (default: ON)
+-DKPXC_FEATURE_DOCS=[ON|OFF] Build offline documentation; requires asciidoctor tool (default: ON)
 
--DWITH_XC_UPDATECHECK=[ON|OFF] Enable/Disable automatic updating checking (requires WITH_XC_NETWORKING) (default: ON)
-
--DWITH_TESTS=[ON|OFF] Enable/Disable building of unit tests (default: ON)
--DWITH_GUI_TESTS=[ON|OFF] Enable/Disable building of GUI tests (default: OFF)
--DWITH_DEV_BUILD=[ON|OFF] Enable/Disable deprecated method warnings (default: OFF)
--DWITH_ASAN=[ON|OFF] Enable/Disable address sanitizer checks (Linux / macOS only) (default: OFF)
--DWITH_COVERAGE=[ON|OFF] Enable/Disable coverage tests (GCC only) (default: OFF)
+-DWITH_TESTS=[ON|OFF] Enable building of unit tests (default: ON)
+-DWITH_GUI_TESTS=[ON|OFF] Enable building of GUI tests (default: OFF)
+-DWITH_WARN_DEPRECATED=[ON|OFF] Development only: warn about deprecated methods, including Qt. (default:" OFF)
+-DWITH_ASAN=[ON|OFF] Enable address sanitizer checks (Linux / macOS only) (default: OFF)
+-DWITH_COVERAGE=[ON|OFF] Use to build with coverage tests (GCC only). (default: OFF)
 -DWITH_APP_BUNDLE=[ON|OFF] Enable Application Bundle for macOS (default: ON)
+-DWITH_CCACHE=[ON|OFF] Use ccache for build (default: OFF)
+-DWITH_X11=[ON|OFF] Enable building with X11 dependencies (default: ON)
+-DWITH_BUILD_QT=[ON|OFF] Build Qt6 as a dependency (default: OFF)
 
--DKEEPASSXC_BUILD_TYPE=[Snapshot|PreRelease|Release] Set the build type to show/hide stability warnings (default: "Snapshot")
--DKEEPASSXC_DIST_TYPE=[Snap|AppImage|Other] Specify the distribution method (default: "Other")
+-DKEEPASSXC_BUILD_TYPE=[Snapshot|Release] Set the build type to show/hide stability warnings (default: "Snapshot")
 -DOVERRIDE_VERSION=[X.X.X] Specify a version number when building. Used with snapshot builds (default: "")
+-DKEEPASSXC_DIST_TYPE=[Snap|AppImage|Other] Specify the distribution method (default: "Other")
 -DGIT_HEAD_OVERRIDE=[XXXXXXX] Specify the 7 digit git commit ref for this build. Used with distribution builds (default: "")
 ```
 
@@ -92,7 +92,7 @@ Make sure that `${VCPKG_ROOT}` points to your vcpkg installation. Omit `-DCMAKE_
 
 Replace `arm64-osx-dynamic-release` with `x64-osx-dynamic-release` if you compile for Intel Macs. Setting the correct triplet is important! The default `arm64-osx` or `x64-osx` triplets will compile Qt as a static library, which will result in lots of linker errors that will give you lots of headaches. 
 
-If you installed Qt5 via Homebrew and CMake fails to find your Qt installation, you can specify it manually by adding the following parameter:
+If you installed Qt6 via Homebrew and CMake fails to find your Qt installation, you can specify it manually by adding the following parameter:
 
 `-DCMAKE_PREFIX_PATH=$(brew --prefix qt5)/lib/cmake`
 
@@ -130,19 +130,11 @@ Starting with version 2.7.11, KeePassXC ships with a python `release-tool.py` th
 ```
 python release-tool.py
 ```
-The `release-tool` has several subcommands. Only the `build` subcommand is relevant to non-maintainers. You can get help for each by adding `-h` after the subcommand.
-```
-python release-tool.py <SUBCOMMAND> -h
-```
-## build subcommand
-```
-$ python release-tool.py build -h
 KeePassXC Release Preparation Tool
-Copyright (C) 2016-2025 KeePassXC Team <https://keepassxc.org/>
+Copyright (C) 2016-2026 KeePassXC Team <https://keepassxc.org/>
 
-usage: release-tool.py build [-h] [-s SRC_DIR] [-t TAG_NAME] [-o OUTPUT_DIR] [-g CMAKE_GENERATOR] [-i INSTALL_PREFIX]
-                             [--snapshot] [--use-system-deps] [-j PARALLELISM] [-y] [--with-tests] [-p {amd64,arm64}]
-                             [--sign] [--sign-cert SIGN_CERT] [-c ...]
+usage: release-tool.py build [-h] [-s SRC_DIR] [-t TAG_NAME] [-o OUTPUT_DIR] [-g CMAKE_GENERATOR] [-i INSTALL_PREFIX] [--snapshot] [--use-system-deps] [-j PARALLELISM] [-y] [--with-tests] [--minimal] [--build-qt] [--override-version OVERRIDE_VERSION] [-p {x86_64,amd64,aarch64,arm64}] [-d DOCKER_IMAGE] [-a]
+                             [--macos-target MACOSX_DEPLOYMENT_TARGET] [--sign] [--sign-identity SIGN_IDENTITY] [--notarize] [--keychain-profile KEYCHAIN_PROFILE] [-c ...]
                              version
 
 positional arguments:
@@ -150,28 +142,41 @@ positional arguments:
 
 options:
   -h, --help            show this help message and exit
-  -s, --src-dir SRC_DIR
+  -s SRC_DIR, --src-dir SRC_DIR
                         Source directory.
-  -t, --tag-name TAG_NAME
+  -t TAG_NAME, --tag-name TAG_NAME
                         Name of the tag to check out (default: same as version).
-  -o, --output-dir OUTPUT_DIR
+  -o OUTPUT_DIR, --output-dir OUTPUT_DIR
                         Build output directory (default: release.
-  -g, --cmake-generator CMAKE_GENERATOR
+  -g CMAKE_GENERATOR, --cmake-generator CMAKE_GENERATOR
                         Override default CMake generator.
-  -i, --install-prefix INSTALL_PREFIX
+  -i INSTALL_PREFIX, --install-prefix INSTALL_PREFIX
                         Build install prefix (default: /usr/local).
   --snapshot            Build snapshot from current HEAD.
   --use-system-deps     Use system dependencies instead of vcpkg.
-  -j, --parallelism PARALLELISM
-                        Build parallelism (default: 22).
+  -j PARALLELISM, --parallelism PARALLELISM
+                        Build parallelism (default: 12).
   -y, --yes             Bypass confirmation prompts.
   --with-tests          Build and run tests.
-  -p, --platform-target {amd64,arm64}
-                        Build target platform (default: amd64).
+  --minimal             Build with minimal feature set.
+  --build-qt            Build Qt6 dependency.
+  --override-version OVERRIDE_VERSION
+                        Override displayed version number.
+  -p {x86_64,amd64,aarch64,arm64}, --platform-target {x86_64,amd64,aarch64,arm64}
+                        Build target platform (default: arm64).
+  -d DOCKER_IMAGE, --docker-image DOCKER_IMAGE
+                        Build for Linux in the given Docker image (overrides --use-system-deps).
+  -a, --appimage        Build a Linux AppImage.
+  --macos-target MACOSX_DEPLOYMENT_TARGET
+                        macOS deployment target version (default: 12).
   --sign                Sign binaries prior to packaging.
-  --sign-cert SIGN_CERT
-                        SHA1 fingerprint of the signing certificate (optional).
-  -c, --cmake-opts ...  Additional CMake options (no other arguments can be specified after this).
+  --sign-identity SIGN_IDENTITY
+                        Apple Developer identity name used for signing binaries (default: ask).
+  --notarize            Notarize signed file(s).
+  --keychain-profile KEYCHAIN_PROFILE
+                        Read Apple credentials for notarization from a keychain (default: notarization-creds).
+  -c ..., --cmake-opts ...
+                        Additional CMake options (no other arguments can be specified after this).
 ```
 
 The build subcommand automates the compilation and packaging steps described [above](#building-manually) and also performs a few more packaging steps such as exporting a source tarball and building an [AppImage](https://appimage.org/) on Linux.
