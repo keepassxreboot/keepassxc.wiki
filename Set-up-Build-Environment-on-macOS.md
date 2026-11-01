@@ -30,6 +30,7 @@ Open a terminal and run:
 ```
 brew install qttools qtsvg botan qrencode readline minizip
 ```
+You can also install Qt6 directly from [qt.io](https://www.qt.io/development/download-qt-installer-oss) instead of relying on Homebrew.
 
 #### Option 2: Install build dependencies via vcpkg
 
