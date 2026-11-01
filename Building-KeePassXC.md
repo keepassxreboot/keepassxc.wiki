@@ -191,6 +191,6 @@ docker pull keepassxc/keepassxc-ci
 ```
 This will pull the latest Docker image from the Docker hub registry. You can then start the build process with
 ```
-python release-tool.py build <VERSION> --appimage -d keepassxc/keepassxc-ci
+python release-tool.py build <VERSION> --appimage -d keepassxc/keepassxc-ci:noble-qt6.4
 ```
 **Important:** rebuild the docker image regularly with `--no-cache` to ensure it has the latest security updates!
