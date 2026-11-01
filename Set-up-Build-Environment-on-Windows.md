@@ -30,39 +30,6 @@ Since release 2.7.7, KeePassXC uses vcpkg's manifest option. This greatly simpli
 
 3. In the same command prompt, test the install by running: `asciidoctor`
 
-## (DEPRECATED) Setup MSYS Environment
-_Building using MSYS is deprecated, we no longer recommend this method._
-
-### Install the build environment
-
-* Download MSYS2 64bit: https://www.msys2.org/
-* Start MSYS2 shell
-* Update the system packages: `pacman --needed -Sy bash pacman pacman-mirrors msys2-runtime`
-* Restart MSYS2 shell
-* Update all packages: `pacman -Syu` <br/>If prompted, restart the shell and re-run this command until done
-
-### Install the C++ toolchain
-
-This command will install the MinGW-W GCC compiler, CMake, Binutils, and Asciidoctor:
-
-Open an MSYS2 shell:
-
-```
-pacman -S git make mingw-w64-$(uname -m)-gcc mingw-w64-$(uname -m)-toolchain \
-    mingw-w64-$(uname -m)-binutils mingw-w64-$(uname -m)-cmake \
-    mingw-w64-$(uname -m)-asciidoctor
-```
-
-### Install the required dependencies
-
-Open an MSYS2 shell:
-
-```
-pacman -S mingw-w64-$(uname -m)-qt6 \
-    mingw-w64-$(uname -m)-libbotan mingw-w64-$(uname -m)-zlib \
-    mingw-w64-$(uname -m)-argon2 mingw-w64-$(uname -m)-qrencode
-```
-
 ### Packaging Requirements
 To build an installation package when running ```make package``` you need to have the WiX toolset installed. You can obtain it from https://github.com/wixtoolset/wix3/releases
 
