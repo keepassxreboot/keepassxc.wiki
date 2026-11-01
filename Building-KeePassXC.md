@@ -182,7 +182,7 @@ options:
 
 The build subcommand automates the compilation and packaging steps described [above](#building-manually) and also performs a few more packaging steps such as exporting a source tarball and building an [AppImage](https://appimage.org/) on Linux.
 
-When not specified otherwise, it will create a directory called `release` containing the build directory, a source tarball and the packaged binary bundles. On Linux, there will also be a directory ending with `.AppDir` inside the `release` directory, containing stripped versions of all the compiled binaries without additional dependencies.
+When not specified otherwise, it will create a directory called `release` where it moves the built artefacts.
 
 # Building inside a Docker container
 The `release-tool` also allows you to build KeePassXC inside a Docker container on Linux. This is important when building a cross-platform `AppImage`. To pull the needed Docker image, run
