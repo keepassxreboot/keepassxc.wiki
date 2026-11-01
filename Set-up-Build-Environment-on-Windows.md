@@ -37,11 +37,3 @@ Qt6 can be built via vcpkg, but that may take hours. For development environment
 To build an installation package when running ```make package``` you need to have the WiX toolset installed. You can obtain it from https://github.com/wixtoolset/wix3/releases
 
 Once installed you will need to add the toolset folder to your MSYS PATH environment: ```export PATH="${PATH}:/c/Program Files (x86)/WiX Toolset v3.11/bin"```
-
-### Update your environment regularly
-
-Open a MSYS2 shell:
-
-```
-pacman -Syu
-```
