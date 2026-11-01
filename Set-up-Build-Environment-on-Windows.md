@@ -13,13 +13,16 @@ We recommend building KeePassXC using Visual Studio to maximize feature availabi
 3. (Optional) Instead of the entire IDE, you may install [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022) and use [VSCode](https://code.visualstudio.com/download) as an IDE.
 
 ### Install vcpkg
-Since release 2.7.7, KeePassXC uses vcpkg's manifest option. This greatly simplifies dependency management, but you need to install vcpkg first to use the capability. Once vcpkg is installed then you simply build KeePassXC to have all appropriate dependencies built for you. Note the first build may take up to several hours to complete due to Qt5.
+Since release 2.7.7, KeePassXC uses vcpkg's manifest option. This greatly simplifies dependency management, but you need to install vcpkg first to use the capability. Once vcpkg is installed then you simply build KeePassXC to have all appropriate dependencies built for you.
 
 1. Download and install vcpkg: https://vcpkg.io/en/getting-started.html
 
 2. Be sure to follow every step including bootstrapping vcpkg
 
 3. Periodically, you should update vcpkg repository by opening a command prompt, going to vcpkg folder, and executing `git pull`. This will download the latest ports and require a rebuild of the cache the next time you build KeePassXC.
+
+### Install Qt6
+Qt6 can be built via vcpkg, but that may take hours. For development environments, we recommend you download pre-built Qt binaries from [qt.io](https://www.qt.io/development/download-qt-installer-oss).
 
 ### Install Asciidoctor
 1. Download and install Ruby without devkit: https://rubyinstaller.org/downloads/
