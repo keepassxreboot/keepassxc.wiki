@@ -54,6 +54,12 @@ Use the following guides to setup your build environment:
 * [Windows](Set-up-Build-Environment-on-Windows).
 
 ## 2. Building
+The following steps assume you have installed Qt through a package manager in a standard location where CMake can find it.
+
+If Qt is not located in a default location (e.g., when installed manually from [qt.io](https://www.qt.io/development/download-qt-installer-oss)), you have to add `-DCMAKE_PREFIX_PATH=<PATH TO QT>` to your `cmake` command (e.g., `-DCMAKE_PREFIX_PATH="$HOME/Qt/6.11.1/macos`). Alternatively, you can set the `Qt6_DIR` environment variable to the Qt install location.
+
+If, instead, you prefer to build Qt via `vcpkg`, you can simply add `-DWITH_BUILD_QT=ON` to the `cmake` command. However, be aware that building Qt may take a very long time.
+
 ### Linux
 Download the sources from [keepassxc.org](https://keepassxc.org/download) and unpack them:
 ```
@@ -92,10 +98,6 @@ Make sure that `${VCPKG_ROOT}` points to your vcpkg installation. Omit `-DCMAKE_
 
 Replace `arm64-osx-dynamic-release` with `x64-osx-dynamic-release` if you compile for Intel Macs. Setting the correct triplet is important! The default `arm64-osx` or `x64-osx` triplets will compile Qt as a static library, which will result in lots of linker errors that will give you lots of headaches. 
 
-If you installed Qt6 via Homebrew and CMake fails to find your Qt installation, you can specify it manually by adding the following parameter:
-
-`-DCMAKE_PREFIX_PATH=$(brew --prefix qt5)/lib/cmake`
-
 When building with ASAN support on macOS, you need to use `export ASAN_OPTIONS=detect_leaks=0` before running the tests (LSAN is no supported on macOS).
 
 ### Windows
@@ -126,9 +128,8 @@ make test
 _Note: the importcsv test requires a UTF-8 environment to run successfully._
 
 # Building using the Python release-tool
-Starting with version 2.7.11, KeePassXC ships with a python `release-tool.py` that automates building release packages from a specified release tag (the `--version parameter`). To see a help listing for the command, download and unpack the source code as described in the [Linux](#linux) section, change into the source directory and run
-```
-python release-tool.py
+Starting with version 2.7.11, KeePassXC ships with a python `release-tool.py` that automates building release packages from a specified release tag (the `--version parameter`). To see a help listing for the command, download and unpack the source code as described in the [Linux](#linux) section, change into the source directory and run `./release-tool.py`:
+
 ```
 KeePassXC Release Preparation Tool
 Copyright (C) 2016-2026 KeePassXC Team <https://keepassxc.org/>
