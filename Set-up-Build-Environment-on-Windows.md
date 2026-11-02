@@ -8,7 +8,7 @@ We recommend building KeePassXC using Visual Studio to maximize feature availabi
 
 2. At a minimum, ensure the following options are selected. We require at least Windows SDK version 10.0.22000.0. You can also import this installation configuration to auto-select these options: [keepassxc_vsconfig.zip](https://github.com/user-attachments/files/16659860/keepassxc_vsconfig.zip) We recommend you install vcpkg as a component as well. Otherwise you'll have to download and install it manually from https://vcpkg.io/en/getting-started.html.
 
-<img width="960" height="764" alt="Visual Studio Minimal Components" src="https://github.com/user-attachments/assets/7ead83ad-90db-4da5-b3a7-1d03d189ed16" />
+<img width="960" height="764" alt="Screenshot 2026-11-02 235958" src="https://github.com/user-attachments/assets/5af67208-62b7-4ee1-87e1-ca431ebc18a6" />
 
 3. (Optional) Instead of the entire IDE, you may install [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022) and use [VSCode](https://code.visualstudio.com/download) as an IDE.
 
