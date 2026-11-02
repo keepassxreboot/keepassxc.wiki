@@ -101,16 +101,16 @@ Replace `arm64-osx-dynamic-release` with `x64-osx-dynamic-release` if you compil
 When building with ASAN support on macOS, you need to use `export ASAN_OPTIONS=detect_leaks=0` before running the tests (LSAN is no supported on macOS).
 
 ### Windows
-The preferred way to build on Windows is using MSVC, for which you have to open an _MSVC Tools Command Prompt_. If instead, you are using Msys2, open a _MSYS2 MinGW_ terminal (*not* _MSYS2 MSYS_ which is the default).
+The preferred way to build on Windows is using MSVC, for which you have to open an _MSVC Tools Command Prompt_.
 
-Download and unpack the source code as described in the [Linux](#linux) section. To build KeePassXC with MSVC, open a PowerShell, change into the source code directory, and run:
+Download and unpack the source code as described in the [Linux](#linux) section. To build KeePassXC with MSVC, open a (Visual Studio Developer) PowerShell, change into the source code directory, and run:
 ```
 mkdir build
 cd build
-cmake -G Ninja -DWITH_XC_ALL=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake ..
+cmake -G Ninja -DWITH_XC_ALL=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_ROOT\scripts\buildsystems\vcpkg.cmake ..
 ninja -j8
 ```
-Make sure that `-DCMAKE_TOOLCHAIN_FILE` points to the correct path of your vcpkg installation.
+Make sure that `-DCMAKE_TOOLCHAIN_FILE` points to the correct path of your vcpkg installation. If vcpkg is installed as part of Visual Studio and you opened a Developer PowerShell, `$env:VCPKG_ROOT` should already be defined. In case it's undefined, replace it with the prefix of your vcpkg installation. The vcpkg installed with Visual Studio is usually located at `C:\Program Files\Microsoft Visual Studio\18\Community\VC\vcpkg` (replace 18 with your version number).
 
 To package the build into a ZIP and MSI distributable use:
 ```
