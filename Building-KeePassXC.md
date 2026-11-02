@@ -107,9 +107,12 @@ Download and unpack the source code as described in the [Linux](#linux) section.
 ```
 mkdir build
 cd build
-cmake -G Ninja -DWITH_XC_ALL=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_ROOT\scripts\buildsystems\vcpkg.cmake ..
+cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="C:\Qt\6.12.0\msvc2022_64" `
+    -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT\scripts\buildsystems\vcpkg.cmake" ..
 ninja -j8
 ```
+Replace `C:\Qt\6.12.0\msvc2022_64` with the path to your Qt installation.
+
 Make sure that `-DCMAKE_TOOLCHAIN_FILE` points to the correct path of your vcpkg installation. If vcpkg is installed as part of Visual Studio and you opened a Developer PowerShell, `$env:VCPKG_ROOT` should already be defined. In case it's undefined, replace it with the prefix of your vcpkg installation. The vcpkg installed with Visual Studio is usually located at `C:\Program Files\Microsoft Visual Studio\18\Community\VC\vcpkg` (replace 18 with your version number).
 
 To package the build into a ZIP and MSI distributable use:
