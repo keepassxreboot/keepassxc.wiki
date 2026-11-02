@@ -60,7 +60,7 @@ If Qt is not located in a default location (e.g., when installed manually from [
 
 If, instead, you prefer to build Qt via `vcpkg`, you can simply add `-DWITH_BUILD_QT=ON` to the `cmake` command. However, be aware that building Qt may take a very long time.
 
-### Linux
+### Download Sources
 Download the sources from [keepassxc.org](https://keepassxc.org/download) and unpack them:
 ```
 tar xf keepassxc-*-src.tar.xz
@@ -69,7 +69,9 @@ or pull them directly from Git (note: default branch is ```develop```):
 ```
 git clone https://github.com/keepassxreboot/keepassxc.git
 ```
-Now change into the source directory and run the following commands. If you would like to run tests after building, add ```-DWITH_TESTS=ON -DWITH_GUI_TESTS=ON``` before the ..
+Now change into the source directory and run the following commands, depending on your platform.
+
+### Linux
 ```
 mkdir build
 cd build
