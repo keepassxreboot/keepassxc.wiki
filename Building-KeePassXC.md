@@ -89,12 +89,13 @@ mkdir build
 cd build
 cmake \
   -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_TOOLCHAIN_FILE=${VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake \
+  -DCMAKE_PREFIX_PATH="${HOME}/Qt/6.11.1/macos" \
+  -DCMAKE_TOOLCHAIN_FILE="${VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake" \
   -DVCPKG_TARGET_TRIPLET=arm64-osx-dynamic-release
   -DWITH_XC_ALL=ON ..
 make -j8 package
 ```
-Make sure that `${VCPKG_ROOT}` points to your vcpkg installation. Omit `-DCMAKE_TOOLCHAIN_FILE` and `-DVCPKG_TARGET_TRIPLET` if you installed dependencies via Homebrew.
+Replace `${HOME}/Qt/6.11.1/macos` with the path to your Qt installation and make sure that `${VCPKG_ROOT}` points to your vcpkg installation. Omit `-DCMAKE_TOOLCHAIN_FILE, `-DCMAKE_PREFIX_PATH`, and `-DVCPKG_TARGET_TRIPLET` if you installed dependencies via Homebrew.
 
 Replace `arm64-osx-dynamic-release` with `x64-osx-dynamic-release` if you compile for Intel Macs. Setting the correct triplet is important! The default `arm64-osx` or `x64-osx` triplets will compile Qt as a static library, which will result in lots of linker errors that will give you lots of headaches. 
 
@@ -107,8 +108,10 @@ Download and unpack the source code as described in the [Linux](#linux) section.
 ```
 mkdir build
 cd build
-cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="C:\Qt\6.12.0\msvc2022_64" `
-    -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT\scripts\buildsystems\vcpkg.cmake" ..
+cmake -G Ninja `
+  -DCMAKE_BUILD_TYPE=Release `
+  -DCMAKE_PREFIX_PATH="C:\Qt\6.12.0\msvc2022_64" `
+  -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT\scripts\buildsystems\vcpkg.cmake" ..
 ninja -j8
 ```
 Replace `C:\Qt\6.12.0\msvc2022_64` with the path to your Qt installation.
