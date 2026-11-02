@@ -56,7 +56,7 @@ Use the following guides to setup your build environment:
 ## 2. Building
 The following steps assume you have installed Qt with a package manager in a standard location where CMake can find it.
 
-If Qt is not located in a default location (e.g., when installed manually from [qt.io](https://www.qt.io/development/download-qt-installer-oss)), you have to add `-DCMAKE_PREFIX_PATH=<PATH TO QT>` to your `cmake` command (e.g., `-DCMAKE_PREFIX_PATH="$HOME/Qt/6.11.1/macos`). Alternatively, you can set the `Qt6_DIR` environment variable to the Qt install location.
+If Qt is not located in a default location (e.g., when installed manually from [qt.io](https://www.qt.io/development/download-qt-installer-oss)), you have to add `-DCMAKE_PREFIX_PATH=<PATH TO QT>` to your `cmake` command (e.g., `-DCMAKE_PREFIX_PATH="$HOME/Qt/6.12.0/macos`). Alternatively, you can set the `Qt6_DIR` environment variable to the Qt install location.
 
 If, instead, you prefer to build Qt via `vcpkg`, you can simply add `-DWITH_BUILD_QT=ON` to the `cmake` command. However, be aware that building Qt may take a very long time.
 
@@ -91,7 +91,7 @@ mkdir build
 cd build
 cmake \
   -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_PREFIX_PATH="$HOME/Qt/6.11.1/macos" \
+  -DCMAKE_PREFIX_PATH="$HOME/Qt/6.12.0/macos" \
   -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
   -DVCPKG_TARGET_TRIPLET=arm64-osx-dynamic-release
   ..
