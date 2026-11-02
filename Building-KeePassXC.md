@@ -93,8 +93,7 @@ cmake \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_PREFIX_PATH="$HOME/Qt/6.12.0/macos" \
   -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
-  -DVCPKG_TARGET_TRIPLET=arm64-osx-dynamic-release
-  ..
+  -DVCPKG_TARGET_TRIPLET=arm64-osx-dynamic-release ..
 make -j8 package
 ```
 Replace `$HOME/Qt/6.12.0/macos` with the path to your Qt installation and make sure that `$VCPKG_ROOT` points to your vcpkg installation. Omit `-DCMAKE_TOOLCHAIN_FILE, `-DCMAKE_PREFIX_PATH`, and `-DVCPKG_TARGET_TRIPLET` if you installed dependencies via Homebrew.
