@@ -92,13 +92,12 @@ cd build
 cmake \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_PREFIX_PATH="$HOME/Qt/6.12.0/macos" \
-  -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
-  -DVCPKG_TARGET_TRIPLET=arm64-osx-dynamic-release ..
+  -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"  ..
 make -j8 package
 ```
-Replace `$HOME/Qt/6.12.0/macos` with the path to your Qt installation and make sure that `$VCPKG_ROOT` points to your vcpkg installation. Omit `-DCMAKE_TOOLCHAIN_FILE, `-DCMAKE_PREFIX_PATH`, and `-DVCPKG_TARGET_TRIPLET` if you installed dependencies via Homebrew.
+Replace `$HOME/Qt/6.12.0/macos` with the path to your Qt installation and make sure that `$VCPKG_ROOT` points to your vcpkg installation. Omit `-DCMAKE_TOOLCHAIN_FILE and `-DCMAKE_PREFIX_PATH` if you installed dependencies via Homebrew.
 
-Replace `arm64-osx-dynamic-release` with `x64-osx-dynamic-release` if you compile for Intel Macs. Setting the correct triplet is important! The default `arm64-osx` or `x64-osx` triplets will compile Qt as a static library, which will result in lots of linker errors that will give you lots of headaches. 
+If you build Qt via vcpkg (with `-DWITH_BUILD_QT=ON`), also add `-DVCPKG_TARGET_TRIPLET=arm64-osx-dynamic-release` or `x64-osx-dynamic-release` if you compile for Intel Macs. Setting the correct triplet is important! The default `arm64-osx` or `x64-osx` triplets will compile Qt as a static library, which will result in lots of linker errors that will give you lots of headaches. 
 
 When building with ASAN support on macOS, you need to use `export ASAN_OPTIONS=detect_leaks=0` before running the tests (LSAN is no supported on macOS).
 
