@@ -15,6 +15,8 @@ We recommend building KeePassXC using Visual Studio to maximize feature availabi
 ### Install vcpkg
 Since release 2.7.7, KeePassXC uses vcpkg's manifest option. This greatly simplifies dependency management, but you need to install vcpkg first to use the capability. Once vcpkg is installed then you simply build KeePassXC to have all appropriate dependencies built for you.
 
+The easiest way to install it is to select it as part of your Visual Studio toolchain in the installation window shown above. However, you can also install it manually:
+
 1. Download and install vcpkg: https://vcpkg.io/en/getting-started.html
 
 2. Be sure to follow every step including bootstrapping vcpkg
