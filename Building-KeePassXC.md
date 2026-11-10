@@ -30,7 +30,7 @@ KeePassXC comes with a variety of build options that can turn on/off features. M
 
 -DWITH_TESTS=[ON|OFF] Enable building of unit tests (default: ON)
 -DWITH_GUI_TESTS=[ON|OFF] Enable building of GUI tests (default: OFF)
--DWITH_WARN_DEPRECATED=[ON|OFF] Development only: warn about deprecated methods, including Qt. (default:" OFF)
+-DWITH_WARN_DEPRECATED=[ON|OFF] Development only: warn about deprecated methods, including Qt. (default: OFF)
 -DWITH_ASAN=[ON|OFF] Enable address sanitizer checks (Linux / macOS only) (default: OFF)
 -DWITH_COVERAGE=[ON|OFF] Use to build with coverage tests (GCC only). (default: OFF)
 -DWITH_APP_BUNDLE=[ON|OFF] Enable Application Bundle for macOS (default: ON)
